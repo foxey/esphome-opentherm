@@ -33,7 +33,7 @@ void Number::control(float value) {
 };
 
 void Number::dump_custom_config(const char *prefix, const char *type) {
-  LOG_NUMBER(prefix, type, this);
+  ESP_LOGCONFIG(TAG, "%s%s '%s'", prefix, type, this->get_name().c_str());
   if (!std::isnan(this->initial_value_)) {
     ESP_LOGCONFIG(TAG, "%s  Initial value: '%f'", prefix, this->initial_value_);
   }
